@@ -48,6 +48,7 @@ class Classement
             if (!isset($m[$cle]) || !is_numeric($m[$cle]) || (int) $m[$cle] < 0 || (int) $m[$cle] != $m[$cle]) {
                 $erreurs[] = "score '$cle' invalide (entier positif attendu)";
             }
+            
         }
         return $erreurs;
     }
