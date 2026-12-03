@@ -1,4 +1,5 @@
 .git
+<<<<<<< HEAD
 .github
 tests
 node_modules
@@ -19,3 +20,18 @@ donnees.js
 index.html
 style.css
 readme.md
+=======
+.gitignore
+.github
+tests
+build
+*.zip
+*.log
+readme.md
+index.html
+classement.js
+donnees.js
+style.css
+.DS_Store
+Thumbs.db
+>>>>>>> 1a723f7c15ae16cc843f21db8e5b6e1741cbdc14
