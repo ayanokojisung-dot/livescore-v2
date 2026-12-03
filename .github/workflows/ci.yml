@@ -1,25 +1,28 @@
 name: CI Live Score
+
 on:
   push:
     branches: [main]
   pull_request:
+
 jobs:
-  lint:
+  build:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v6
-      - uses: shivammathur/setup-php@v2
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer PHP
+        uses: shivammathur/setup-php@v2
         with:
           php-version: "8.3"
-      - name: Lint
+
+      - name: Vérifier la syntaxe PHP
         run: php tests/lint.php
-  tests:
-    needs: lint
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - uses: shivammathur/setup-php@v2
-        with:
-          php-version: "8.3"
-      - name: Tests
+
+      - name: Exécuter les tests
         run: php tests/run.php
+
+      - name: Construire l'image Docker
+        run: docker build -f .github/workflows/Dockerfile -t ci-live-score .

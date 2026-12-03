@@ -1,0 +1,21 @@
+.git
+.github
+tests
+node_modules
+vendor
+.env
+*.pem
+*.key
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+.vscode
+.idea
+
+# Fichiers statiques du prototype racine, non utilisés par l'image PHP.
+classement.js
+donnees.js
+index.html
+style.css
+readme.md
