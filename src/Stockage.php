@@ -28,4 +28,9 @@ class Stockage
             'sd'  => (int) $match['sd'],
             'se'  => (int) $match['se'],
         ];
-        
+        $json = json_encode($matchs, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+        if (file_put_contents(self::fichier(), $json . "\n", LOCK_EX) === false) {
+            throw new RuntimeException('ecriture impossible dans ' . self::fichier());
+        }
+    }
+}
