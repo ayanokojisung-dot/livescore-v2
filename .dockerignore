@@ -1,0 +1,14 @@
+.git
+.gitignore
+.github
+tests
+build
+*.zip
+*.log
+readme.md
+index.html
+classement.js
+donnees.js
+style.css
+.DS_Store
+Thumbs.db
